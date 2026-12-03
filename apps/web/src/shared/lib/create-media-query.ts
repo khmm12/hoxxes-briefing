@@ -1,5 +1,6 @@
 import { type Accessor, createMemo } from 'solid-js'
-import { type BreakpointToken, token } from 'styled-system/tokens'
+import { token } from 'styled-system/tokens'
+import type { BreakpointToken } from 'styled-system/types/tokens'
 import { createSubscription } from './create-subscription'
 
 type MediaQuery = Accessor<boolean> & {

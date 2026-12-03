@@ -3,12 +3,11 @@ import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin, type ViteUserConfig } from 'vitest/config'
 import { UTCDate } from '@date-fns/utc'
-import { lingui as linguiPlugin, linguiTransformerBabelPreset } from '@lingui/vite-plugin'
-import babelPlugin from '@rolldown/plugin-babel'
+import { lingui as linguiPlugin } from '@lingui/vite-plugin'
+import solidPlugin from '@solidjs/vite-plugin'
 import { isThursday, previousThursday, set } from 'date-fns'
-import { ViteMinifyPlugin } from 'vite-plugin-minify'
+import { minify } from 'html-minifier-next'
 import { VitePWA } from 'vite-plugin-pwa'
-import solidPlugin from 'vite-plugin-solid'
 
 const manifestTemplate = fileURLToPath(new URL('./assets/manifest.webmanifest', import.meta.url))
 
@@ -22,15 +21,9 @@ export function createWebViteConfig(): ViteUserConfig {
         // in a single test run and its component proxy breaks v8's source-mapped
         // coverage for thin wrapper components (and prefixes test names with
         // `[solid-refresh]`). Left on for `vite dev`, where HMR matters.
-        refresh: { disabled: process.env.VITEST != null },
-        babel: {
-          plugins: ['@lingui/babel-plugin-lingui-macro'],
-        },
+        refresh: process.env.VITEST == null,
       }),
-      linguiPlugin(),
-      babelPlugin({
-        presets: [linguiTransformerBabelPreset()],
-      }),
+      linguiPlugin({ macroTransform: true }),
       VitePWA({
         registerType: 'prompt',
         manifest: false,
@@ -61,7 +54,7 @@ export function createWebViteConfig(): ViteUserConfig {
       }),
       webManifest(),
       sitemap(),
-      ViteMinifyPlugin({}),
+      minifyHtml(),
     ],
     resolve: {
       alias: {
@@ -93,6 +86,28 @@ export function createWebViteConfig(): ViteUserConfig {
         // and read ~100% once a test imports through them.
         exclude: ['src/**/*.d.ts', 'src/app/entry.tsx', 'src/app/sw.ts', 'src/**/dev/**'],
       },
+    },
+  }
+}
+
+// Keep the build on the maintained ESM minifier without the legacy CJS wrapper.
+function minifyHtml(): Plugin {
+  return {
+    name: 'minify-html',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html) =>
+        minify(html, {
+          removeComments: true,
+          collapseWhitespace: true,
+          collapseBooleanAttributes: true,
+          removeAttributeQuotes: false,
+          removeEmptyAttributes: true,
+          minifyCSS: true,
+          minifyJS: true,
+          minifyURLs: true,
+        }),
     },
   }
 }

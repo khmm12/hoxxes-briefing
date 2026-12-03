@@ -10,12 +10,12 @@
 	},
 	"dependencies": {
 		"@date-fns/utc": "^2.1.1",
-		"@hono/node-server": "^2.1.1",
+		"@hono/node-server": "^2.1.11",
 		"@hoxxes-briefing/contracts": "workspace:*",
 		"@hoxxes-briefing/wasm": "workspace:*",
 		"date-fns": "^4.4.0",
-		"hono": "^4.13.5",
-		"valibot": "^1.4.2"
+		"hono": "^4.13.23",
+		"valibot": "^1.5.0"
 	},
 	"exports": {
 		".": {
@@ -27,7 +27,7 @@
 	"types": "./src/app.ts",
 	"devDependencies": {
 		"@total-typescript/ts-reset": "^0.6.1",
-		"@types/node": "^24.13.3",
+		"@types/node": "^24.19.4",
 		"typescript": "^7.0.2"
 	}
 }

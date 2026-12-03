@@ -1,4 +1,4 @@
-import { type Accessor, createRenderEffect, createSignal, untrack } from 'solid-js'
+import { type Accessor, createEffect, createSignal, untrack } from 'solid-js'
 import EmblaCarousel, { type EmblaCarouselType } from 'embla-carousel'
 import { createMediaQuery } from '~/shared/lib/create-media-query'
 
@@ -76,7 +76,9 @@ export function createSwipeDeck<T extends string>(
     setActiveIndex(index)
   }
 
-  createRenderEffect(
+  // Embla needs the attached document's window; refs can still belong to an
+  // inert template document while render effects are applying DOM updates.
+  createEffect(
     () => ({ on: enabled(), $root: $viewport(), $container: $track() }),
     ({ on, $root, $container }) => {
       if (!on || $root == null || $container == null) return

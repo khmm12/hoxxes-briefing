@@ -30,8 +30,6 @@ describe('I18nProvider', () => {
 
 describe('useI18n', () => {
   it('throws when used outside of an I18nProvider', () => {
-    expect(() => renderHook(useI18n)).toThrow(
-      'Context must either be created with a default value or a value must be provided before accessing it.',
-    )
+    expect(() => renderHook(useI18n)).toThrow('Context has no provider above this read and no default value.')
   })
 })

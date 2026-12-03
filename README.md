@@ -72,7 +72,7 @@ at build time rather than papered over at runtime. See
 
 | Layer          | Built with                                                                 |
 | -------------- | -------------------------------------------------------------------------- |
-| Web SPA        | [SolidJS](https://solidjs.com) 2 (beta), [Panda CSS](https://panda-css.com), [Lingui](https://lingui.dev) i18n, Embla, PWA / Workbox |
+| Web SPA        | [SolidJS](https://solidjs.com) 2, [Panda CSS](https://panda-css.com) 2, [Lingui](https://lingui.dev) i18n, Embla, PWA / Workbox |
 | API            | [Hono](https://hono.dev) on Vercel Functions                               |
 | Wire contract  | [valibot](https://valibot.dev) shared schemas                              |
 | Generation     | Rust mission generator → WebAssembly                                        |

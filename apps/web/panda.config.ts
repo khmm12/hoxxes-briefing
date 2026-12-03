@@ -358,7 +358,7 @@ export default defineConfig({
   preflight: true,
   hash: true,
   strictTokens: true,
-  presets: [],
+  presets: ['@pandacss/preset-base'],
   include: ['./src/**/*.{ts,tsx}'],
   exclude: [],
   jsxFramework: 'solid',

@@ -16,7 +16,7 @@ type RenderOptions = {
 
 // Wraps the component under test in the providers every screen assumes
 // (currently just i18n). Returns the standard testing-library result.
-export function renderWithProviders(ui: () => JSX.Element, options: RenderOptions = {}) {
+export function renderWithProviders(ui: () => JSX.Element, options: RenderOptions = {}): ReturnType<typeof render> {
   const i18n = options.i18n ?? createTestI18n()
 
   return render(() => <I18nProvider i18n={i18n}>{ui()}</I18nProvider>)

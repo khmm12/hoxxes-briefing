@@ -1,23 +1,26 @@
 {
-  "version": 1,
   "skills": {
     "feature-sliced-design": {
-      "source": "feature-sliced/skills",
-      "sourceType": "github",
+      "commit": "5e95aaebb84541742686e56352b7569acf4306f1",
+      "computedHash": "1e0cac31c1e579545f055b6585ada1a3d75ee5ed91052addc6e9a49ec63d674b",
       "skillPath": "feature-sliced-design/SKILL.md",
-      "computedHash": "c82f20352d839903cff4cd4d686eca7fa2d2d22a0434e9ee63d3f20f182cd93d"
+      "source": "feature-sliced/skills",
+      "sourceType": "github"
     },
     "solidjs-v2": {
-      "source": "khmm12/solidjs-v2-skills",
-      "sourceType": "github",
+      "commit": "b9f6d3e8644ee240665ce3180027d46afaa29dbd",
+      "computedHash": "7c59b25945200e99d6caa94fb6e8df943f9a0a166c7f6d4277c39dba81877249",
       "skillPath": "skills/solidjs-v2/SKILL.md",
-      "computedHash": "a48e63cb7ff9f4c6463f3bfdc2bf06d1d273bbc1882decf4e67065102af23411"
+      "source": "khmm12/solidjs-v2-skills",
+      "sourceType": "github"
     },
     "solidjs-v2-reviewer": {
-      "source": "khmm12/solidjs-v2-skills",
-      "sourceType": "github",
+      "commit": "b9f6d3e8644ee240665ce3180027d46afaa29dbd",
+      "computedHash": "70be0ad370769c741b5069fcd5d49976d3b57bcbe5d6cc82d4ca4fda2573ec38",
       "skillPath": "skills/solidjs-v2-reviewer/SKILL.md",
-      "computedHash": "43afa44bc56a1ebbfe61afb41f7b9596711a8eef894014b0ce9f5b0a147f9af9"
+      "source": "khmm12/solidjs-v2-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

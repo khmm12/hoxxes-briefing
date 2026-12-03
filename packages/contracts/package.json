@@ -9,10 +9,10 @@
 		"test": "node --conditions=development --test --experimental-strip-types test/*.test.{ts,js}"
 	},
 	"dependencies": {
-		"valibot": "^1.4.2"
+		"valibot": "^1.5.0"
 	},
 	"devDependencies": {
-		"@types/node": "^24.13.3",
+		"@types/node": "^24.19.4",
 		"typescript": "^7.0.2"
 	},
 	"exports": {
