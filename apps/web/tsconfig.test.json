@@ -4,7 +4,7 @@
 		"composite": true,
 		"types": [
 			"vite/client",
-			"vite-plugin-pwa/solid",
+			"@unplugin-pwa/core/solid",
 			"@testing-library/jest-dom",
 			"@total-typescript/ts-reset"
 		],

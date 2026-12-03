@@ -122,7 +122,7 @@ describe('App', () => {
 
     fireEvent.click(getByRole('button', { name: 'Update app' }))
 
-    expect(updateServiceWorker).toHaveBeenCalledWith(true)
+    expect(updateServiceWorker).toHaveBeenCalledWith()
   })
 
   it('recovers a runtime crash through the waiting worker when an update is pending', () => {
@@ -137,7 +137,7 @@ describe('App', () => {
 
     fireEvent.click(getByRole('button', { name: 'Reload app' }))
 
-    expect(updateServiceWorker).toHaveBeenCalledWith(true)
+    expect(updateServiceWorker).toHaveBeenCalledWith()
   })
 
   it('recovers a runtime crash with a hard reload when no update is waiting', () => {

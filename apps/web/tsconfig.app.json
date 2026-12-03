@@ -8,7 +8,7 @@
 		"lib": ["DOM", "DOM.Iterable", "ESNext"],
 		"types": [
 			"vite/client",
-			"vite-plugin-pwa/solid",
+			"@unplugin-pwa/core/solid",
 			"@total-typescript/ts-reset"
 		],
 		"paths": {

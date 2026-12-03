@@ -5,9 +5,9 @@ import { defineConfig, type Plugin, type ViteUserConfig } from 'vitest/config'
 import { UTCDate } from '@date-fns/utc'
 import { lingui as linguiPlugin } from '@lingui/vite-plugin'
 import solidPlugin from '@solidjs/vite-plugin'
+import { VitePWA } from '@unplugin-pwa/vite'
 import { isThursday, previousThursday, set } from 'date-fns'
 import { minify } from 'html-minifier-next'
-import { VitePWA } from 'vite-plugin-pwa'
 
 const manifestTemplate = fileURLToPath(new URL('./assets/manifest.webmanifest', import.meta.url))
 
@@ -40,16 +40,17 @@ export function createWebViteConfig(): ViteUserConfig {
         // root, out of the globs by path. index.html (literal, not *.html) keeps the search-console
         // verification file out. woff is omitted — every @font-face is woff2-first, so the woff
         // fallback is never fetched.
-        injectManifest: {
+        buildSW: {
+          swSrc: 'src/app/sw.ts',
+          inlineWorkboxRuntime: true,
           globPatterns: ['index.html', 'assets/**/*.{js,css,woff2}', 'assets/**/*.{png,svg,jpg,jpeg,webp,avif,gif}'],
           globIgnores: ['**/icon-*', '**/apple-touch-icon-*', '**/apple-splash-*'],
         },
-        strategies: 'injectManifest',
-        srcDir: 'src/app',
-        filename: 'sw.ts',
+        strategies: 'buildSW',
+        swType: 'module',
+        filename: 'sw.js',
         devOptions: {
           enabled: false,
-          type: 'module',
         },
       }),
       webManifest(),
@@ -113,7 +114,7 @@ function minifyHtml(): Plugin {
 }
 
 // The OS installer reads the web manifest as a static JSON file, so neither Vite's index.html
-// asset rewriting nor vite-plugin-pwa ever content-hashes its icon paths (vite-plugin-pwa is
+// asset rewriting nor the PWA plugin ever content-hashes its icon paths (the plugin is
 // left `manifest: false` on purpose — its generateWebManifestFile is `JSON.stringify(manifest)`
 // verbatim, so it would ship un-busted icon URLs). This one plugin owns the manifest end to end
 // from a single template read: at build it routes each icon through Vite's asset pipeline

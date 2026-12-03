@@ -2,6 +2,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
+import { Script } from 'node:vm'
 import { build } from 'vite'
 import { createWebViteConfig } from '../vite.config.ts'
 
@@ -34,6 +35,9 @@ for (const version of ['one', 'two']) {
     ],
     build: { outDir: join(output, version), emptyOutDir: true },
   })
+  // Installed classic clients still fetch /sw.js through registration.update().
+  // The inlined module bundle must remain parseable until they load the new app.
+  new Script(await readFile(join(output, version, 'sw.js'), 'utf8'))
 }
 
 const contentTypes: Record<string, string> = {

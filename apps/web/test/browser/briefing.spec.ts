@@ -99,6 +99,66 @@ test('updates a retired, controlled app only after the new shell is installed, t
   await expect(page.getByRole('heading', { name: 'Bright Ravine' })).toBeVisible()
 })
 
+test('activates a ready update only after confirmation and preserves the worker URL and app data', async ({
+  page,
+  request,
+}) => {
+  await page.addInitScript(() => {
+    const register = navigator.serviceWorker.register
+    navigator.serviceWorker.register = function (url, options) {
+      sessionStorage.setItem('test:pwa-worker-type', options?.type ?? 'classic')
+      return register.call(this, url, options)
+    }
+  })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Bright Ravine' })).toBeVisible()
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+    const cache = await caches.open('pwa-update-probe')
+    await cache.put('/preserved-data', new Response('keep'))
+  })
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true)
+
+  await request.post('/__test/deploy/two')
+  // Some engines settle update() after installation, so release the held
+  // precache fetch concurrently rather than waiting for update() first.
+  await Promise.all([
+    page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration()
+      if (!registration) throw new Error('Missing service worker registration')
+      await registration.update()
+    }),
+    (async () => {
+      await expect.poll(async () => (await (await request.get('/__test/status')).json()).heldInstalls).toBe(1)
+      await request.post('/__test/release-install')
+    })(),
+  ])
+  await expect(page.getByRole('heading', { name: 'New version ready' })).toBeVisible()
+  await expect(page.locator('meta[name="test-build"]')).toHaveAttribute('content', 'one')
+
+  let navigations = 0
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) navigations++
+  })
+  await page.getByRole('button', { name: 'Update app', exact: true }).click()
+  await expect(page.locator('meta[name="test-build"]')).toHaveAttribute('content', 'two')
+  await expect(page.getByRole('heading', { name: 'Bright Ravine' })).toBeVisible()
+  expect(navigations).toBe(1)
+  expect(
+    await page.evaluate(async () => {
+      const registrations = await navigator.serviceWorker.getRegistrations()
+      return {
+        workerPath: new URL(navigator.serviceWorker.controller?.scriptURL ?? '').pathname,
+        scopePath: new URL(registrations[0]?.scope ?? '').pathname,
+        registrations: registrations.length,
+        workerType: sessionStorage.getItem('test:pwa-worker-type'),
+        preservedData: await (await caches.match('/preserved-data'))?.text(),
+      }
+    }),
+  ).toEqual({ workerPath: '/sw.js', scopePath: '/', registrations: 1, workerType: 'module', preservedData: 'keep' })
+})
+
 test('keeps the mobile switch pinned across restored scroll, font reflow and layout changes', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 568 })
   await page.goto('/')

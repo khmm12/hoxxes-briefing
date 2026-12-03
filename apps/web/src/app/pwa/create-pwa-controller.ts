@@ -35,7 +35,7 @@ export function createPwaController() {
   const notice = createMemo<PwaNoticeState | null>(() => (needRefresh() ? { dismissible: true } : null))
 
   const reloadForUpdate = async () => {
-    await updateServiceWorker(true)
+    await updateServiceWorker()
   }
 
   // Update-wall recovery (410 CONTRACT_RETIRED): the fixed bundle is already

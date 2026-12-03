@@ -9,9 +9,6 @@ allowBuilds:
   esbuild: false
 overrides:
   "@feature-sliced/filesystem>typescript": "npm:typescript@v6"
-  # Remove when upstream ranges include these patched releases.
-  # Workbox uses the unchanged globSync(pattern, { cwd, follow, ignore }) API.
-  "workbox-build>glob": "^15.0.0"
   # Remove when Solid's WASM compiler adopts emnapi 2; runtime 1.2 requires it.
   "@solidjs/compiler-wasm32-wasi>@napi-rs/wasm-runtime": "1.1.6"
 peerDependencyRules:

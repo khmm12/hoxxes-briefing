@@ -16,13 +16,13 @@ const mockNavigationRoute = vi.fn(
     }
   },
 )
-vi.mock('workbox-precaching', () => ({
+vi.mock('@vite-pwa/workbox-swkit/precaching', () => ({
   cleanupOutdatedCaches: mockCleanupOutdatedCaches,
   createHandlerBoundToURL: mockCreateHandlerBoundToURL,
   precacheAndRoute: mockPrecacheAndRoute,
 }))
 
-vi.mock('workbox-routing', () => ({
+vi.mock('@vite-pwa/workbox-swkit/routing', () => ({
   NavigationRoute: mockNavigationRoute,
   registerRoute: mockRegisterRoute,
 }))

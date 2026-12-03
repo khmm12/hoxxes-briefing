@@ -9,7 +9,7 @@ const registrationUpdate = vi.fn(async () => {})
 const registerOptions = vi.hoisted(() => vi.fn())
 let registration: { update: typeof registrationUpdate; installing?: ServiceWorker; waiting?: ServiceWorker } | undefined
 
-// vite-plugin-pwa's dev stub for this virtual module returns dead signals
+// The PWA plugin's dev stub for this virtual module returns dead signals
 // (no setter wired to a real worker), so the state machine can't be driven
 // through it. Mock it with signals the test controls instead.
 vi.mock('virtual:pwa-register/solid', () => ({
@@ -82,7 +82,7 @@ describe('createPwaController', () => {
 
       await state.reloadForUpdate()
 
-      expect(updateServiceWorker).toHaveBeenCalledWith(true)
+      expect(updateServiceWorker).toHaveBeenCalledWith()
 
       dispose()
     })

@@ -49,6 +49,9 @@ The web app may show the last successful briefing when the network is not
 available. The cached briefing is app-managed client state; the service worker is
 only the shell and asset delivery layer.
 
+The service worker is an ES module served at `/sw.js` with an inlined runtime.
+Offline shell delivery requires module service worker support.
+
 When a cached briefing is visible, the app should still try to refresh from the
 network and replace the cached briefing after a successful newer response.
 
