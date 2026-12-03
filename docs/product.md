@@ -321,6 +321,7 @@ Other Warnings start from the following neutral Stage calibration:
 | Swarmageddon | Manageable | Manageable |
 | Scrab Nesting Grounds | Manageable | Manageable |
 | Pit Jaw Colony | Manageable | Manageable |
+| High Gravity | Easy | Easy |
 | Ebonite Outbreak | Easy | Easy |
 | Parasites | Easy | Easy |
 | Regenerative Bugs | Easy | Easy |
@@ -330,6 +331,16 @@ Other Warnings start from the following neutral Stage calibration:
 Small Crew: a ceiling grab can remove a miner with little warning, while a Pit
 Jaw is stationary and normally presents a more legible rescue problem.
 `Ebonite Outbreak` does not create material Pressure on a neutral Stage.
+`High Gravity` adds no independent Difficulty floor. Every miner receives
+Power Boots, which can make traversal and combat easier rather than merely
+compensating for increased gravity; several flying enemy pools are also reduced.
+On an otherwise low-pressure Stage the assessment remains `Easy`.
+Faster traversal mainly reduces Workload on an untimed Objective, but could
+mitigate Pressure when access to Objectives competes with a running timer,
+such as Point Extraction. The current calibration applies no blanket Objective
+discount, Crew-size penalty, or Resource runway override: any specific
+mitigation needs its own established interaction. The Briefing does not expose
+cave geometry, and independent Objective and secondary Pressure still applies.
 The other `Manageable` Warnings become `Demanding` only when a named interaction
 with the Objectives, Crew profile, or Resource runway creates a real failure
 window.

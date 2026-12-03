@@ -358,6 +358,7 @@ fn classify_objective_instance(
         | OBJ_Extraction_Base
         | OBJ_FindItems_Base
         | OBJ_Gather_Gems_Base
+        | OBJ_WRN_CoreCorruption
         | OBJ_WRN_Plague => classify_without_targets(source, targets, Objective::Unsupported),
     }
 }

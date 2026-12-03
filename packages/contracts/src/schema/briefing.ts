@@ -43,6 +43,7 @@ const deepDiveWarningSchema = /* @__PURE__ */ v.picklist([
   'RivalPresence',
   'PitJawColony',
   'ScrabNestingGrounds',
+  'HighGravity',
 ] as const)
 
 const deepDiveDreadnoughtSchema = /* @__PURE__ */ v.picklist(['Classic', 'Hiveguard', 'Twins'] as const)

@@ -189,6 +189,10 @@ fn mission_maps_every_supported_warning() {
         ),
         (EMissionWarning::WRN_Ghost, DeepDiveWarning::HauntedCave),
         (
+            EMissionWarning::WRN_HeavyImpact,
+            DeepDiveWarning::HighGravity,
+        ),
+        (
             EMissionWarning::WRN_HeroEnemies,
             DeepDiveWarning::EliteThreat,
         ),
@@ -245,12 +249,17 @@ fn mission_maps_every_supported_warning() {
 
 #[test]
 fn mission_rejects_unsupported_or_multiple_warnings() {
-    let mut unsupported = mission_with_secondaries(vec![EObjective::OBJ_DD_AlienEggs]);
-    unsupported.warnings = vec![EMissionWarning::WRN_Plague];
-    assert!(matches!(
-        map_mission(&unsupported).unwrap_err(),
-        ConverterError::UnexpectedDeepDiveWarning(_)
-    ));
+    for warning in [
+        EMissionWarning::WRN_Plague,
+        EMissionWarning::WRN_CoreCorruption,
+    ] {
+        let mut unsupported = mission_with_secondaries(vec![EObjective::OBJ_DD_AlienEggs]);
+        unsupported.warnings = vec![warning];
+        assert!(matches!(
+            map_mission(&unsupported).unwrap_err(),
+            ConverterError::UnexpectedDeepDiveWarning(_)
+        ));
+    }
 
     let mut multiple = mission_with_secondaries(vec![EObjective::OBJ_DD_AlienEggs]);
     multiple.warnings = vec![EMissionWarning::WRN_Ghost, EMissionWarning::WRN_NoOxygen];

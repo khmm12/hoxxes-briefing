@@ -1,9 +1,10 @@
 # Generator regression fixtures
 
-These complete normal/elite pairs are shared by the native Rust integration
-test and the API test of the committed WASM artifact. Expectations were
-transcribed from the community's weekly reports, then compared field by field
-with the pinned generator. They are not automatically updated snapshots.
+These historical normal/elite pairs were transcribed from the community's
+weekly reports, then compared field by field with the Season 6 generator.
+They are not automatically updated snapshots. The native Rust integration
+test and API test of the committed WASM artifact retain only the observations
+that still match the current season (see below).
 
 Sources checked on 2026-09-05:
 
@@ -32,3 +33,9 @@ facade and WASM artifact before changing the fixture. Add a new dated fixture
 for a season change instead of regenerating expectations from the code under
 test. The season verification procedure remains in the
 [contract runbook](../../../docs/contract-runbook.md).
+
+Season 7's expanded Warning pool changes the September 3 seed's output.
+That historical fixture is retained unchanged but is no longer asserted against
+the current generator. The August 27 pair still matches in full. Current-season
+asset evidence and the separately labelled, unverified replay live in
+[`../generator/`](../generator/README.md).

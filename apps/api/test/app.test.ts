@@ -187,6 +187,17 @@ describe('GET /api/v1/briefing', () => {
     const payload = v1.parseBriefingResponse(await response.json())
     assert.equal(payload.confidence, 'unverified')
   })
+
+  it('retires Season 6 clients instead of sending a Warning they cannot parse', async () => {
+    const app = createAppWith(async () => createBriefing())
+    const response = await app.request('/api/v1/briefing', {
+      headers: { [v1.BRIEFING_CONTRACT_HEADER]: '1' },
+    })
+
+    assert.equal(response.status, 410)
+    assert.equal(response.headers.get(v1.BRIEFING_CONTRACT_HEADER), String(v1.CONTRACT_REV))
+    assert.equal(v1.parseErrorResponse(await response.json()).code, 'CONTRACT_RETIRED')
+  })
 })
 
 describe('retired legacy route', () => {

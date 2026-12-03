@@ -35,6 +35,7 @@ pub enum DeepDiveWarning {
     EliteThreat,
     ExploderInfestation,
     HauntedCave,
+    HighGravity,
     LethalEnemies,
     LowOxygen,
     MacteraPlague,
@@ -147,6 +148,7 @@ fn map_warning(warnings: &[EMissionWarning]) -> Result<Option<DeepDiveWarning>, 
         WRN_CaveLeechDen => CaveLeechCluster,
         WRN_ExploderInfestation => ExploderInfestation,
         WRN_Ghost => HauntedCave,
+        WRN_HeavyImpact => HighGravity,
         WRN_HeroEnemies => EliteThreat,
         WRN_InfestedEnemies => Parasites,
         WRN_LethalEnemies => LethalEnemies,
@@ -159,7 +161,7 @@ fn map_warning(warnings: &[EMissionWarning]) -> Result<Option<DeepDiveWarning>, 
         WRN_RockInfestation => EboniteOutbreak,
         WRN_ScrabNestingGrounds => ScrabNestingGrounds,
         WRN_Swarmagedon => Swarmageddon,
-        WRN_Plague => {
+        WRN_CoreCorruption | WRN_Plague => {
             return Err(ConverterError::UnexpectedDeepDiveWarning(warning.into()));
         }
     };

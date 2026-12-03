@@ -304,15 +304,15 @@ fn primary_objective_rejects_empty_elimination_and_unsupported_kind() {
         ConverterError::EmptyDreadnoughts
     ));
 
-    assert!(matches!(
-        map_primary(
-            EObjective::OBJ_2nd_KillFleas,
-            Duration::Normal,
-            Complexity::Average,
-        )
-        .unwrap_err(),
-        ConverterError::UnexpectedDeepDivePrimaryObjective(_)
-    ));
+    for objective in [
+        EObjective::OBJ_2nd_KillFleas,
+        EObjective::OBJ_WRN_CoreCorruption,
+    ] {
+        assert!(matches!(
+            map_primary(objective, Duration::Normal, Complexity::Average).unwrap_err(),
+            ConverterError::UnexpectedDeepDivePrimaryObjective(_)
+        ));
+    }
 }
 
 #[test]
@@ -382,13 +382,15 @@ fn secondary_objective_rejects_empty_elimination_and_unsupported_kind() {
         ConverterError::EmptyDreadnoughts
     ));
 
-    assert!(matches!(
-        map_secondary_objective(ObjectiveInstance::from_objective(
-            EObjective::OBJ_2nd_KillFleas,
-        ))
-        .unwrap_err(),
-        ConverterError::UnexpectedDeepDiveSecondaryObjective(_)
-    ));
+    for objective in [
+        EObjective::OBJ_2nd_KillFleas,
+        EObjective::OBJ_WRN_CoreCorruption,
+    ] {
+        assert!(matches!(
+            map_secondary_objective(ObjectiveInstance::from_objective(objective)).unwrap_err(),
+            ConverterError::UnexpectedDeepDiveSecondaryObjective(_)
+        ));
+    }
 }
 
 #[test]

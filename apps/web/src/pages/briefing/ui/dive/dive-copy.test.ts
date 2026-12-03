@@ -274,6 +274,7 @@ describe('formatWarning', () => {
     ['RivalPresence', 'Rival Presence'],
     ['PitJawColony', 'Pit-Jaw Colony'],
     ['ScrabNestingGrounds', 'Scrab Nesting Grounds'],
+    ['HighGravity', 'High Gravity'],
   ]
 
   it.each(cases)('formats %s', (warning, expected) => {
@@ -319,6 +320,7 @@ describe('formatWarningDescription', () => {
     'RivalPresence',
     'PitJawColony',
     'ScrabNestingGrounds',
+    'HighGravity',
   ]
 
   it.each(warnings)('returns flavor text for %s', (warning) => {

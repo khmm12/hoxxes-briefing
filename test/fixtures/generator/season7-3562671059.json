@@ -1,0 +1,56 @@
+{
+	"seed": 3562671059,
+	"dives": {
+		"normal": {
+			"name": "Karl's Summit",
+			"biome": "SaltPits",
+			"missions": [
+				{
+					"primaryObjective": {
+						"kind": "Elimination",
+						"dreadnoughts": ["Classic", "Twins"]
+					},
+					"secondaryObjective": { "kind": "Blackbox", "blackBoxes": 1 },
+					"anomaly": null,
+					"warning": null
+				},
+				{
+					"primaryObjective": { "kind": "EggHunt", "eggs": 6 },
+					"secondaryObjective": { "kind": "MiningExpedition", "morkite": 150 },
+					"anomaly": null,
+					"warning": "LethalEnemies"
+				},
+				{
+					"primaryObjective": { "kind": "MiningExpedition", "morkite": 200 },
+					"secondaryObjective": { "kind": "SalvageOperation", "miniMules": 2 },
+					"anomaly": null,
+					"warning": "MacteraPlague"
+				}
+			]
+		},
+		"elite": {
+			"name": "Fragile Digs",
+			"biome": "OssuaryDepths",
+			"missions": [
+				{
+					"primaryObjective": { "kind": "EscortDuty", "refuels": 1 },
+					"secondaryObjective": { "kind": "OnSiteRefining", "morkiteWells": 1 },
+					"anomaly": "CriticalWeakness",
+					"warning": "HighGravity"
+				},
+				{
+					"primaryObjective": { "kind": "MiningExpedition", "morkite": 200 },
+					"secondaryObjective": { "kind": "DeepScan", "resonanceCrystals": 2 },
+					"anomaly": null,
+					"warning": "Swarmageddon"
+				},
+				{
+					"primaryObjective": { "kind": "OnSiteRefining", "morkiteWells": 3 },
+					"secondaryObjective": { "kind": "DeepScan", "resonanceCrystals": 2 },
+					"anomaly": null,
+					"warning": "EliteThreat"
+				}
+			]
+		}
+	}
+}

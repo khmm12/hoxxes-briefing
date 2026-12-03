@@ -65,14 +65,20 @@ briefings from the same seed — no error will fire. Detection is human.
    tail — show the advisory banner over otherwise-normal data.
 2. **Port the season** into the Rust generator (reverse-engineering work;
    takes as long as it takes — clients live under the banner meanwhile, the
-   wire vocabulary does not change yet).
+   wire vocabulary does not change yet). Compare the upstream patch with the
+   installed game's settings and check both actual Deep Dives before calling
+   the results verified. Extracted asset tables validate configuration, not
+   the full runtime algorithm. Generator-output snapshots are regression
+   checks, not independent evidence; never overwrite a historical observed
+   fixture to make the new season pass.
 3. **Ship the port** as a single deploy:
    - grow the vocabulary picklists/variants in `packages/contracts`,
    - bump `CONTRACT_REV`,
    - **retire**: `MIN_SUPPORTED_REV := CONTRACT_REV`, delete `downgrades/`
      wholesale (the season is the garbage collector — nothing older can be
      expressed in pre-season vocabulary anyway),
-   - flip the `confidence` flag back to `verified`.
+    - flip the `confidence` flag back to `verified` only after that comparison.
+      An earlier technical release must keep it `unverified`.
 4. Stale clients hit the wall on their next fetch and are one reload away
    from the new bundle.
 

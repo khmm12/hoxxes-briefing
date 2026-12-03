@@ -169,6 +169,7 @@ function warningPressure(mission: DeepDiveMission, entry: Runway): CrewGrades[] 
   if (warning === null) return []
   switch (warning) {
     case 'EboniteOutbreak':
+    case 'HighGravity':
     case 'Parasites':
     case 'RegenerativeBugs':
       return []

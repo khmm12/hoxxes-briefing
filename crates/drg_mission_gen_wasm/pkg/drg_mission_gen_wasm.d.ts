@@ -33,7 +33,7 @@ export type DeepDivePrimaryObjective = { kind: "DeepScan"; resonanceCrystals: nu
 
 export type DeepDiveSecondaryObjective = { kind: "Blackbox"; blackBoxes: number } | { kind: "DeepScan"; resonanceCrystals: number } | { kind: "EggHunt"; eggs: number } | { kind: "Elimination"; dreadnoughts: Dreadnoughts } | { kind: "HeavyExtraction"; resiniteMasses: number } | { kind: "MiningExpedition"; morkite: number } | { kind: "OnSiteRefining"; morkiteWells: number } | { kind: "SalvageOperation"; miniMules: number };
 
-export type DeepDiveWarning = "CaveLeechCluster" | "DuckAndCover" | "EboniteOutbreak" | "EliteThreat" | "ExploderInfestation" | "HauntedCave" | "LethalEnemies" | "LowOxygen" | "MacteraPlague" | "Parasites" | "PitJawColony" | "RegenerativeBugs" | "RivalPresence" | "ScrabNestingGrounds" | "ShieldDisruption" | "Swarmageddon";
+export type DeepDiveWarning = "CaveLeechCluster" | "DuckAndCover" | "EboniteOutbreak" | "EliteThreat" | "ExploderInfestation" | "HauntedCave" | "HighGravity" | "LethalEnemies" | "LowOxygen" | "MacteraPlague" | "Parasites" | "PitJawColony" | "RegenerativeBugs" | "RivalPresence" | "ScrabNestingGrounds" | "ShieldDisruption" | "Swarmageddon";
 
 export type Dreadnought = "Classic" | "Hiveguard" | "Twins";
 

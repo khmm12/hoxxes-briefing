@@ -193,7 +193,7 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 [[package]]
 name = "drg_mission_gen_core"
 version = "0.1.0"
-source = "git+https://github.com/vioxynteris/deepdives.git#988657a17625598df78a7d8cdcf4be2950268750"
+source = "git+https://github.com/vioxynteris/deepdives.git?rev=727f62c8625518eb6403109070fe6dfb04af877d#727f62c8625518eb6403109070fe6dfb04af877d"
 dependencies = [
  "serde",
  "strum",
@@ -204,6 +204,7 @@ name = "drg_mission_gen_facade"
 version = "0.1.0"
 dependencies = [
  "drg_mission_gen_core",
+ "serde_json",
  "thiserror",
 ]
 

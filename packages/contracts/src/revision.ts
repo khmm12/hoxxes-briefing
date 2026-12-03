@@ -3,7 +3,7 @@ import * as v from 'valibot'
 // Contract revision negotiated via the X-Briefing-Contract header (ADR 0002).
 // Bump only when clients below it would misread or fail to parse the current
 // wire shape; every bump must transform or retire (see docs/contract-runbook.md).
-export const CONTRACT_REV = 1
+export const CONTRACT_REV = 2
 
 // A revision on the wire is a bare non-negative decimal integer — the regex
 // shuts the `Number()` coercion holes ('' → 0, '0x10', '1e2', '1.0').

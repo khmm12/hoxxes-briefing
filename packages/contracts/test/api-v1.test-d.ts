@@ -68,6 +68,7 @@ export type Assertions = [
       | 'RivalPresence'
       | 'PitJawColony'
       | 'ScrabNestingGrounds'
+      | 'HighGravity'
     >
   >,
   // Discriminated objectives expose exactly their `kind` members.

@@ -84,6 +84,7 @@ describe('WarningKindIcon', () => {
     'RivalPresence',
     'PitJawColony',
     'ScrabNestingGrounds',
+    'HighGravity',
   ]
 
   it.each(kinds)('renders a glyph path for %s', (kind) => {

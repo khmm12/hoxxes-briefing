@@ -49,15 +49,19 @@ msgstr "100% destructible environments, 0% job security."
 msgid "3–4: {full}"
 msgstr "3–4: {full}"
 
+#: src/pages/briefing/ui/dive/dive-copy.ts:303
+msgid "A mysterious anomaly has resulted in increased gravity in the area. Use the provided Power Boots to navigate the caves and eliminate fall damage entirely by landing on or near foes!"
+msgstr "A mysterious anomaly has resulted in increased gravity in the area. Use the provided Power Boots to navigate the caves and eliminate fall damage entirely by landing on or near foes!"
+
 #: src/pages/briefing/ui/board/BriefingPageStates.tsx:98
 msgid "A new version is available"
 msgstr "A new version is available"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:281
+#: src/pages/briefing/ui/dive/dive-copy.ts:283
 msgid "A slow, but invulnerable and deadly creature has been detected in this area. It will relentlessly chase you, throughout the mission. Do not let it get close."
 msgstr "A slow, but invulnerable and deadly creature has been detected in this area. It will relentlessly chase you, throughout the mission. Do not let it get close."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:242
+#: src/pages/briefing/ui/dive/dive-copy.ts:244
 msgid "A special mix of gasses in the air makes both Dwarves and aliens faster. As a side effect, everyone's voice is funnier than usual."
 msgstr "A special mix of gasses in the air makes both Dwarves and aliens faster. As a side effect, everyone's voice is funnier than usual."
 
@@ -65,7 +69,7 @@ msgstr "A special mix of gasses in the air makes both Dwarves and aliens faster.
 msgid "Afraid of the dark? No need, you got me!"
 msgstr "Afraid of the dark? No need, you got me!"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:258
+#: src/pages/briefing/ui/dive/dive-copy.ts:260
 msgid "After a few seconds of not taking damage, the creatures will start recovering health."
 msgstr "After a few seconds of not taking damage, the creatures will start recovering health."
 
@@ -146,7 +150,7 @@ msgstr "Check this week's Deep Rock Galactic Deep Dive and Elite Deep Dive: stag
 msgid "Checking the briefing"
 msgstr "Checking the briefing"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:394
+#: src/pages/briefing/ui/dive/dive-copy.ts:400
 msgid "Classic"
 msgstr "Classic"
 
@@ -221,11 +225,11 @@ msgstr "Desolate open spaces linked by wide tunnels under a sparse, irradiated g
 msgid "Did I hear a Rock and Stone?"
 msgstr "Did I hear a Rock and Stone?"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:332
+#: src/pages/briefing/ui/dive/dive-copy.ts:338
 msgid "Dig Aquarqs out of the walls and haul them to the Minehead while defending against escalating waves."
 msgstr "Dig Aquarqs out of the walls and haul them to the Minehead while defending against escalating waves."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:343
+#: src/pages/briefing/ui/dive/dive-copy.ts:349
 msgid "Dig the massive Resinite Masses free, attach Lift Rockets, and send them up to orbit."
 msgstr "Dig the massive Resinite Masses free, attach Lift Rockets, and send them up to orbit."
 
@@ -237,7 +241,7 @@ msgstr "Digging's my middle name!"
 msgid "Dive difficulty: {summary}"
 msgstr "Dive difficulty: {summary}"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:381
+#: src/pages/briefing/ui/dive/dive-copy.ts:387
 msgid "Dreadnought variant with Sentinel adds and phased vulnerability."
 msgstr "Dreadnought variant with Sentinel adds and phased vulnerability."
 
@@ -287,7 +291,7 @@ msgstr "Elite Deep Dive"
 msgid "Elite Threat"
 msgstr "Elite Threat"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:318
+#: src/pages/briefing/ui/dive/dive-copy.ts:324
 msgid "Escort and repair the Drilldozer to the Ommoran Heartstone, refuel it along the way, then defend the Heartstone dig and extract."
 msgstr "Escort and repair the Drilldozer to the Ommoran Heartstone, refuel it along the way, then defend the Heartstone dig and extract."
 
@@ -299,11 +303,11 @@ msgstr "Escort Duty"
 msgid "Exploder Infestation"
 msgstr "Exploder Infestation"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:363
+#: src/pages/briefing/ui/dive/dive-copy.ts:369
 msgid "Find the crashed Black Box on your scanner, repair it, and hold its radius until the download finishes."
 msgstr "Find the crashed Black Box on your scanner, repair it, and hold its radius until the download finishes."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:336
+#: src/pages/briefing/ui/dive/dive-copy.ts:342
 msgid "Find the Liquid Morkite wells, run pipelines to the mobile refinery, and keep it patched while it pumps."
 msgstr "Find the Liquid Morkite wells, run pipelines to the mobile refinery, and keep it patched while it pumps."
 
@@ -311,7 +315,7 @@ msgstr "Find the Liquid Morkite wells, run pipelines to the mobile refinery, and
 msgid "For Karl!"
 msgstr "For Karl!"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:269
+#: src/pages/briefing/ui/dive/dive-copy.ts:271
 msgid "For reasons unknown, there are far more ranged enemies of all classes at this mission site. Seek cover!"
 msgstr "For reasons unknown, there are far more ranged enemies of all classes at this mission site. Seek cover!"
 
@@ -323,7 +327,7 @@ msgstr "For Rock and Stone!"
 msgid "Fortune and glory!"
 msgstr "Fortune and glory!"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:372
+#: src/pages/briefing/ui/dive/dive-copy.ts:378
 msgid "Free the required Resinite Mass and lift it out with rockets."
 msgstr "Free the required Resinite Mass and lift it out with rockets."
 
@@ -347,7 +351,7 @@ msgstr "Go to the briefing"
 msgid "Gold! ... I mean, for science!"
 msgstr "Gold! ... I mean, for science!"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:324
+#: src/pages/briefing/ui/dive/dive-copy.ts:330
 msgid "Hack two guarded power stations to drop the shield, destroy the Caretaker, then extract the stolen data."
 msgstr "Hack two guarded power stations to drop the shield, destroy the Caretaker, then extract the stolen data."
 
@@ -355,11 +359,15 @@ msgstr "Hack two guarded power stations to drop the shield, destroy the Caretake
 msgid "Haunted Cave"
 msgstr "Haunted Cave"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:245
+#: src/pages/briefing/ui/dive/dive-copy.ts:231
+msgid "High Gravity"
+msgstr "High Gravity"
+
+#: src/pages/briefing/ui/dive/dive-copy.ts:247
 msgid "Hitting Weak Points hurts even more than usual."
 msgstr "Hitting Weak Points hurts even more than usual."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:396
+#: src/pages/briefing/ui/dive/dive-copy.ts:402
 msgid "Hiveguard"
 msgstr "Hiveguard"
 
@@ -367,7 +375,7 @@ msgstr "Hiveguard"
 msgid "Hollow Bough"
 msgstr "Hollow Bough"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:368
+#: src/pages/briefing/ui/dive/dive-copy.ts:374
 msgid "Hook a Liquid Morkite well up to the extraction pod and pump it dry."
 msgstr "Hook a Liquid Morkite well up to the extraction pod and pump it dry."
 
@@ -471,7 +479,7 @@ msgstr "Made with love by"
 msgid "Magma Core"
 msgstr "Magma Core"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:286
+#: src/pages/briefing/ui/dive/dive-copy.ts:288
 msgid "Magnetic interference is causing all shields to malfunction."
 msgstr "Magnetic interference is causing all shields to malfunction."
 
@@ -483,15 +491,15 @@ msgstr "Manageable"
 msgid "Management will not be happy."
 msgstr "Management will not be happy."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:284
+#: src/pages/briefing/ui/dive/dive-copy.ts:286
 msgid "Melee damage from all enemies hurts a lot more than usual."
 msgstr "Melee damage from all enemies hurts a lot more than usual."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:321
+#: src/pages/briefing/ui/dive/dive-copy.ts:327
 msgid "Mine the Morkite quota from the caves and deposit it into the M.U.L.E."
 msgstr "Mine the Morkite quota from the caves and deposit it into the M.U.L.E."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:366
+#: src/pages/briefing/ui/dive/dive-copy.ts:372
 msgid "Mine the required Morkite and deposit it into the M.U.L.E."
 msgstr "Mine the required Morkite and deposit it into the M.U.L.E."
 
@@ -519,7 +527,7 @@ msgstr "Morkite Well x{0}"
 msgid "Morkite x{0}"
 msgstr "Morkite x{0}"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:264
+#: src/pages/briefing/ui/dive/dive-copy.ts:266
 msgid "Most threats in this mission will come from the air, the caves are full of Mactera."
 msgstr "Most threats in this mission will come from the air, the caves are full of Mactera."
 
@@ -529,7 +537,7 @@ msgstr "Most threats in this mission will come from the air, the caves are full 
 msgid "Mule x{0}"
 msgstr "Mule x{0}"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:251
+#: src/pages/briefing/ui/dive/dive-copy.ts:253
 msgid "Mysterious gravitational irregularities result in lowered overall gravity in the mission area."
 msgstr "Mysterious gravitational irregularities result in lowered overall gravity in the mission area."
 
@@ -582,7 +590,7 @@ msgstr "Page not found"
 msgid "Page not found — Hoxxes Briefing"
 msgstr "Page not found — Hoxxes Briefing"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:383
+#: src/pages/briefing/ui/dive/dive-copy.ts:389
 msgid "Paired Lacerator and Arbalest fight with split melee and ranged pressure."
 msgstr "Paired Lacerator and Arbalest fight with split melee and ranged pressure."
 
@@ -598,7 +606,7 @@ msgstr "Petrified halls of dried grass and towering wood, webbed with red thorns
 msgid "Pit-Jaw Colony"
 msgstr "Pit-Jaw Colony"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:292
+#: src/pages/briefing/ui/dive/dive-copy.ts:294
 msgid "Prepare yourself for a tsunami of Glyphid Swarmers!"
 msgstr "Prepare yourself for a tsunami of Glyphid Swarmers!"
 
@@ -606,11 +614,11 @@ msgstr "Prepare yourself for a tsunami of Glyphid Swarmers!"
 msgid "Primary objective"
 msgstr "Primary objective"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:328
+#: src/pages/briefing/ui/dive/dive-copy.ts:334
 msgid "Pull alien eggs from the cave walls and deposit them — each egg you take can trigger an enemy wave."
 msgstr "Pull alien eggs from the cave walls and deposit them — each egg you take can trigger an enemy wave."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:358
+#: src/pages/briefing/ui/dive/dive-copy.ts:364
 msgid "Pull the required alien eggs from the cave walls and deposit them."
 msgstr "Pull the required alien eggs from the cave walls and deposit them."
 
@@ -650,11 +658,11 @@ msgstr "Reload for the latest app version."
 msgid "Reload the app and try again."
 msgstr "Reload the app and try again."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:340
+#: src/pages/briefing/ui/dive/dive-copy.ts:346
 msgid "Repair the abandoned Mini M.U.L.E.s, power up the Drop Pod, and hold the uplink until extraction."
 msgstr "Repair the abandoned Mini M.U.L.E.s, power up the Drop Pod, and hold the uplink until extraction."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:370
+#: src/pages/briefing/ui/dive/dive-copy.ts:376
 msgid "Repair the required Mini M.U.L.E.s scattered around the stage."
 msgstr "Repair the required Mini M.U.L.E.s scattered around the stage."
 
@@ -722,11 +730,11 @@ msgstr "Saved briefing loaded. Refreshing now."
 msgid "Saved briefing loaded. You're offline for now."
 msgstr "Saved briefing loaded. You're offline for now."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:360
+#: src/pages/briefing/ui/dive/dive-copy.ts:366
 msgid "Scan the required Resonance Crystals hidden through the cave."
 msgstr "Scan the required Resonance Crystals hidden through the cave."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:296
+#: src/pages/briefing/ui/dive/dive-copy.ts:298
 msgid "Scanners have detected several clusters of Ossiran Pit Jaws in the area."
 msgstr "Scanners have detected several clusters of Ossiran Pit Jaws in the area."
 
@@ -738,7 +746,7 @@ msgstr "Scrab Nesting Grounds"
 msgid "Secondary objective"
 msgstr "Secondary objective"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:294
+#: src/pages/briefing/ui/dive/dive-copy.ts:296
 msgid "Sensors have detected Rival presence in the area!"
 msgstr "Sensors have detected Rival presence in the area!"
 
@@ -762,7 +770,7 @@ msgstr "Show less"
 msgid "Soft sandstone desert strewn with giant fossils and little cover. Wind tunnels fling you off course and sandstorms gut visibility while slowing you down."
 msgstr "Soft sandstone desert strewn with giant fossils and little cover. Wind tunnels fling you off course and sandstorms gut visibility while slowing you down."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:289
+#: src/pages/briefing/ui/dive/dive-copy.ts:291
 msgid "Something is eating the creatures from the inside out, and will go after you as soon as their hosts die."
 msgstr "Something is eating the creatures from the inside out, and will go after you as soon as their hosts die."
 
@@ -786,11 +794,11 @@ msgstr "Stage {stage}: {small} for 1–2 miners and 3–4 miners."
 msgid "Stage {stage}: {small} for 1–2 miners. {full} for 3–4 miners."
 msgstr "Stage {stage}: {small} for 1–2 miners. {full} for 3–4 miners."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:379
+#: src/pages/briefing/ui/dive/dive-copy.ts:385
 msgid "Standard Glyphid Dreadnought with armor-shell timing and direct boss pressure."
 msgstr "Standard Glyphid Dreadnought with armor-shell timing and direct boss pressure."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:261
+#: src/pages/briefing/ui/dive/dive-copy.ts:263
 msgid "Stronger, faster, and deadlier enemy variants might appear in the caves. Make every bullet count!"
 msgstr "Stronger, faster, and deadlier enemy variants might appear in the caves. Make every bullet count!"
 
@@ -806,15 +814,15 @@ msgstr "Swampy caverns of towering xenofungi platforms. Poison spores and sticky
 msgid "Swarmageddon"
 msgstr "Swarmageddon"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:298
+#: src/pages/briefing/ui/dive/dive-copy.ts:300
 msgid "Swarms of Ossiran Scrabs have begun nesting throughout the cave."
 msgstr "Swarms of Ossiran Scrabs have begun nesting throughout the cave."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:275
+#: src/pages/briefing/ui/dive/dive-copy.ts:277
 msgid "The mission area has particularly low concentrations of breathable air. Dwarves must frequently replenish their O2 by standing near one of the tanks attached to the M.U.L.E. and other devices."
 msgstr "The mission area has particularly low concentrations of breathable air. Dwarves must frequently replenish their O2 by standing near one of the tanks attached to the M.U.L.E. and other devices."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:238
+#: src/pages/briefing/ui/dive/dive-copy.ts:240
 msgid "The odd composition of local food sources means all enemies violently combust upon death, causing area damage."
 msgstr "The odd composition of local food sources means all enemies violently combust upon death, causing area damage."
 
@@ -826,7 +834,7 @@ msgstr "The truth is out there. So's the gold."
 msgid "This device is offline and has no saved briefing."
 msgstr "This device is offline and has no saved briefing."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:266
+#: src/pages/briefing/ui/dive/dive-copy.ts:268
 msgid "This mission site suffers from a massive Ebonite infestation. Rock and Stone - literally!"
 msgstr "This mission site suffers from a massive Ebonite infestation. Rock and Stone - literally!"
 
@@ -843,11 +851,11 @@ msgstr "This version of the app can no longer read the briefing. Update to keep 
 msgid "This Week's Deep Dive & Elite Deep Dive in Deep Rock Galactic — Hoxxes Briefing"
 msgstr "This Week's Deep Dive & Elite Deep Dive in Deep Rock Galactic — Hoxxes Briefing"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:248
+#: src/pages/briefing/ui/dive/dive-copy.ts:250
 msgid "Toxins in the atmosphere drains your health, but crystalize the blood of Hoxxes Wildlife into Red Sugar. Kill to survive!"
 msgstr "Toxins in the atmosphere drains your health, but crystalize the blood of Hoxxes Wildlife into Red Sugar. Kill to survive!"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:314
+#: src/pages/briefing/ui/dive/dive-copy.ts:320
 msgid "Track down Resonance Crystals with your rangefinder, deploy Scanners to pinpoint the Morkite Geode, then ride the Drillevator down to gather its Morkite Seeds."
 msgstr "Track down Resonance Crystals with your rangefinder, deploy Scanners to pinpoint the Morkite Geode, then ride the Drillevator down to gather its Morkite Seeds."
 
@@ -859,7 +867,7 @@ msgstr "Try again"
 msgid "Try again once the connection settles."
 msgstr "Try again once the connection settles."
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:398
+#: src/pages/briefing/ui/dive/dive-copy.ts:404
 msgid "Twins"
 msgstr "Twins"
 
@@ -892,7 +900,7 @@ msgstr "Volatile Guts"
 msgid "Warning"
 msgstr "Warning"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:272
+#: src/pages/briefing/ui/dive/dive-copy.ts:274
 msgid "Watch out for the ceiling, there is an unusual density of Cave Leeches."
 msgstr "Watch out for the ceiling, there is an unusual density of Cave Leeches."
 
@@ -904,7 +912,7 @@ msgstr "We are unbreakable!"
 msgid "Wrong tunnel"
 msgstr "Wrong tunnel"
 
-#: src/pages/briefing/ui/dive/dive-copy.ts:278
+#: src/pages/briefing/ui/dive/dive-copy.ts:280
 msgid "You will be attacked by an almost constant flow of Glyphid Exploder packs."
 msgstr "You will be attacked by an almost constant flow of Glyphid Exploder packs."
 

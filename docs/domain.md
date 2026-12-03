@@ -152,6 +152,7 @@ change what players must respect during the run.
 | Rival Presence | Rival tech enemies, turrets, and possible Nemesis pressure appear. | `RivalPresence` |
 | Pit-Jaw Colony | Burrowed Ossiran Pit Jaws create stationary ambush threats that can grab players. | `PitJawColony` |
 | Scrab Nesting Grounds | Ossiran Scrabs and nests add frequent small-pack pressure. | `ScrabNestingGrounds` |
+| High Gravity | Increased gravity; provided Power Boots enable charged jumps and impact landings. Cannot accompany a primary Deep Scan or Low Gravity. | `HighGravity` |
 
 ## Anomalies (Mutators)
 

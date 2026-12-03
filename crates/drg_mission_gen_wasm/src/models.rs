@@ -130,6 +130,7 @@ wasm_string_enum! {
         EliteThreat,
         ExploderInfestation,
         HauntedCave,
+        HighGravity,
         LethalEnemies,
         LowOxygen,
         MacteraPlague,

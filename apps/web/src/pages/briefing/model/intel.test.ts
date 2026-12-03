@@ -180,6 +180,7 @@ describe('buildIntel', () => {
     ['CaveLeechCluster', 'Demanding', 'Manageable'],
     ['LowOxygen', 'Manageable', 'Manageable'],
     ['EliteThreat', 'Manageable', 'Manageable'],
+    ['HighGravity', 'Easy', 'Easy'],
     ['LethalEnemies', 'Manageable', 'Manageable'],
     ['RivalPresence', 'Manageable', 'Manageable'],
     ['MacteraPlague', 'Manageable', 'Manageable'],
@@ -195,6 +196,56 @@ describe('buildIntel', () => {
       small,
       full,
     })
+  })
+
+  it.each<DeepDivePrimaryObjective>([
+    { kind: 'MiningExpedition', morkite: 400 },
+    { kind: 'EggHunt', eggs: 6 },
+    { kind: 'HeavyExtraction', resiniteMasses: 4 },
+    { kind: 'OnSiteRefining', morkiteWells: 3 },
+    { kind: 'PointExtraction', aquarqs: 7 },
+    { kind: 'SalvageOperation', miniMules: 2 },
+    { kind: 'EscortDuty', refuels: 1 },
+    { kind: 'IndustrialSabotage', powerStations: 2 },
+    { kind: 'Elimination', dreadnoughts: ['Classic', 'Twins'] },
+    { kind: 'Elimination', dreadnoughts: ['Hiveguard', 'Classic'] },
+  ])('does not invent a High Gravity penalty or discount for %j', (primaryObjective) => {
+    const clean = mission({ primaryObjective })
+    const highGravity = mission({ primaryObjective, warning: 'HighGravity' })
+    for (const previous of [undefined, mission(), contested()]) {
+      expect(assess(highGravity, previous)).toEqual(assess(clean, previous))
+    }
+  })
+
+  it.each<DeepDiveSecondaryObjective>([
+    { kind: 'Blackbox', blackBoxes: 1 },
+    { kind: 'Elimination', dreadnoughts: ['Classic'] },
+    { kind: 'Elimination', dreadnoughts: ['Hiveguard'] },
+  ])('preserves independent secondary %j pressure under High Gravity', (secondaryObjective) => {
+    const clean = mission({ secondaryObjective })
+    const highGravity = mission({ secondaryObjective, warning: 'HighGravity' })
+    expect(assess(highGravity)).toEqual(assess(clean))
+  })
+
+  it('does not let High Gravity promote the overall median on a low-pressure Stage', () => {
+    const result = buildIntel(
+      dive([mission({ warning: 'HighGravity' }), mission({ warning: 'EliteThreat' }), mission()]),
+    )
+    expect(result.stages).toEqual([
+      { small: 'Easy', full: 'Easy' },
+      { small: 'Manageable', full: 'Manageable' },
+      { small: 'Easy', full: 'Easy' },
+    ])
+    expect(result.overall).toEqual({ small: 'Easy', full: 'Easy' })
+  })
+
+  it.each<Partial<DeepDiveMission>>([
+    {},
+    { primaryObjective: { kind: 'EscortDuty', refuels: 1 } },
+    { primaryObjective: { kind: 'SalvageOperation', miniMules: 2 }, anomaly: 'BloodSugar' },
+  ])('does not invent a High Gravity Resource runway override for %j', (modifiers) => {
+    const next = mission({ primaryObjective: { kind: 'PointExtraction', aquarqs: 7 } })
+    expect(assess(next, mission({ ...modifiers, warning: 'HighGravity' }))).toEqual(assess(next, mission(modifiers)))
   })
 
   it.each<[DeepDivePrimaryObjective, DeepDiveWarning, string, string]>([
@@ -416,6 +467,7 @@ describe('buildIntel', () => {
       CaveLeechCluster: true,
       LowOxygen: true,
       EliteThreat: true,
+      HighGravity: true,
       LethalEnemies: true,
       RivalPresence: true,
       MacteraPlague: true,

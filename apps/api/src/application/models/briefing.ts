@@ -27,6 +27,7 @@ export const DEEP_DIVE_WARNINGS = [
   'EliteThreat',
   'ExploderInfestation',
   'HauntedCave',
+  'HighGravity',
   'LethalEnemies',
   'LowOxygen',
   'MacteraPlague',

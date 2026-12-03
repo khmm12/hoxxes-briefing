@@ -25,6 +25,7 @@ export const mutatorSeverity = {
   LowOxygen: 20,
   DuckAndCover: 30,
   ShieldDisruption: 40,
+  HighGravity: 45,
   EliteThreat: 50,
   LethalEnemies: 60,
   MacteraPlague: 70,

@@ -7,6 +7,7 @@ const warningKinds = [
   'DuckAndCover',
   'LowOxygen',
   'ShieldDisruption',
+  'HighGravity',
   'EliteThreat',
   'LethalEnemies',
   'MacteraPlague',

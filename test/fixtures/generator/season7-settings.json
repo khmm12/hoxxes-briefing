@@ -1,0 +1,139 @@
+{
+	"build": 27111607,
+	"sourceSha256": "a007bdb30c77c35c5495e91bba515ad3aca9b87056a48557ab97ff9dc9c4c47a",
+	"anomalies": [
+		"MMUT_LowGravity",
+		"MMUT_OxygenRich",
+		"MMUT_ExplosiveEnemies",
+		"MMUT_Weakspot",
+		"MMUT_BloodSugar"
+	],
+	"warnings": [
+		{ "name": "WRN_RegenerativeEnemies", "objectives": [], "anomalies": [] },
+		{ "name": "WRN_LethalEnemies", "objectives": [], "anomalies": [] },
+		{
+			"name": "WRN_NoOxygen",
+			"objectives": ["OBJ_1st_Salvage"],
+			"anomalies": ["MMUT_OxygenRich"]
+		},
+		{
+			"name": "WRN_InfestedEnemies",
+			"objectives": [],
+			"anomalies": ["MMUT_ExplosiveEnemies"]
+		},
+		{
+			"name": "WRN_Ghost",
+			"objectives": [
+				"OBJ_1st_DeepScan",
+				"OBJ_1st_Escort",
+				"OBJ_1st_Facility",
+				"OBJ_1st_Salvage",
+				"OBJ_DD_Defense"
+			],
+			"anomalies": []
+		},
+		{
+			"name": "WRN_CaveLeechDen",
+			"objectives": ["OBJ_1st_Facility", "OBJ_1st_PointExtraction"],
+			"anomalies": []
+		},
+		{ "name": "WRN_ExploderInfestation", "objectives": [], "anomalies": [] },
+		{ "name": "WRN_MacteraCave", "objectives": [], "anomalies": [] },
+		{ "name": "WRN_NoShields", "objectives": [], "anomalies": [] },
+		{ "name": "WRN_HeroEnemies", "objectives": [], "anomalies": [] },
+		{ "name": "WRN_Swarmagedon", "objectives": [], "anomalies": [] },
+		{
+			"name": "WRN_RivalIncursion",
+			"objectives": ["OBJ_1st_Escort", "OBJ_1st_Facility"],
+			"anomalies": []
+		},
+		{ "name": "WRN_BulletHell", "objectives": [], "anomalies": [] },
+		{
+			"name": "WRN_RockInfestation",
+			"objectives": [
+				"OBJ_1st_PointExtraction",
+				"OBJ_1st_Refinery",
+				"OBJ_1st_Salvage"
+			],
+			"anomalies": []
+		},
+		{
+			"name": "WRN_PitJawColony",
+			"objectives": ["OBJ_1st_Facility"],
+			"anomalies": []
+		},
+		{ "name": "WRN_ScrabNestingGrounds", "objectives": [], "anomalies": [] },
+		{
+			"name": "WRN_HeavyImpact",
+			"objectives": ["OBJ_1st_DeepScan"],
+			"anomalies": ["MMUT_LowGravity"]
+		}
+	],
+	"normal": {
+		"missions": [
+			["MissionType_Elimination", 10, ["MD_Duration_Normal"], [], false, false],
+			[
+				"MissionType_Extraction",
+				10,
+				["MD_Duration_Normal", "MD_Duration_Short"],
+				[],
+				false,
+				false
+			],
+			["MissionType_Salvage", 10, [], [], false, false],
+			[
+				"MissionType_EggCollection",
+				10,
+				["MD_Duration_Normal", "MD_Duration_Short"],
+				[],
+				false,
+				false
+			],
+			["MissionType_Motherlode", 10, ["MD_Duration_Normal"], [], false, false],
+			["MissionType_Refinery", 10, ["MD_Duration_Normal"], [], false, false],
+			["MissionType_Escort", 7, ["MD_Duration_Normal"], [], true, false],
+			["MissionType_Facility", 5, [], ["MD_Complexity_Simple"], false, true],
+			[
+				"MissionType_DeepScan",
+				10,
+				["MD_Duration_Short"],
+				["MD_Complexity_Average"],
+				false,
+				false
+			],
+			["MissionType_Excavation", 10, [], [], false, false]
+		],
+		"anomalyCount": [["1", 0, 0], ["1", 1, 1]],
+		"warningCount": [["1", 2, 2], ["1", 2, 2]]
+	},
+	"elite": {
+		"missions": [
+			["MissionType_Elimination", 10, ["MD_Duration_Normal"], [], false, false],
+			[
+				"MissionType_Extraction",
+				10,
+				["MD_Duration_Normal", "MD_Duration_Short"],
+				[],
+				false,
+				false
+			],
+			["MissionType_Salvage", 10, [], [], false, false],
+			[
+				"MissionType_EggCollection",
+				10,
+				["MD_Duration_Normal", "MD_Duration_Short"],
+				[],
+				false,
+				false
+			],
+			["MissionType_Motherlode", 10, [], [], false, false],
+			["MissionType_Refinery", 10, ["MD_Duration_Normal"], [], false, false],
+			["MissionType_Escort", 7, ["MD_Duration_Normal"], [], true, false],
+			["MissionType_Facility", 5, [], ["MD_Complexity_Simple"], false, true],
+			["MissionType_DeepScan", 10, [], [], false, false],
+			["MissionType_Excavation", 10, [], [], false, false]
+		],
+		"anomalyCount": [["1", 0, 0], ["1", 1, 1]],
+		"warningCount": [["1", 2, 3]]
+	}
+}

@@ -227,6 +227,8 @@ export function formatWarning(i18n: I18n, warning: DeepDiveWarning | null): stri
       return i18n._(msg`Pit-Jaw Colony`)
     case 'ScrabNestingGrounds':
       return i18n._(msg`Scrab Nesting Grounds`)
+    case 'HighGravity':
+      return i18n._(msg`High Gravity`)
   }
 }
 
@@ -296,6 +298,10 @@ export function formatWarningDescription(i18n: I18n, warning: DeepDiveWarning): 
       return i18n._(msg`Scanners have detected several clusters of Ossiran Pit Jaws in the area.`)
     case 'ScrabNestingGrounds':
       return i18n._(msg`Swarms of Ossiran Scrabs have begun nesting throughout the cave.`)
+    case 'HighGravity':
+      return i18n._(
+        msg`A mysterious anomaly has resulted in increased gravity in the area. Use the provided Power Boots to navigate the caves and eliminate fall damage entirely by landing on or near foes!`,
+      )
   }
 }
 

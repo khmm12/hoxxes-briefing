@@ -1,7 +1,60 @@
+import { readFile } from 'node:fs/promises'
 import { expect, type Page, test } from '@playwright/test'
+import { v1 } from '@hoxxes-briefing/contracts'
 
 test.beforeEach(async ({ request }) => {
   await request.post('/__test/deploy/one')
+})
+
+test('renders Season 7 High Gravity and its game description under the unverified advisory', async ({ page }) => {
+  const briefing = await season7Briefing()
+  await page.route('**/api/v1/briefing', async (route) => {
+    expect(route.request().headers()[v1.BRIEFING_CONTRACT_HEADER]).toBe(String(v1.CONTRACT_REV))
+    await route.fulfill({
+      headers: { [v1.BRIEFING_CONTRACT_HEADER]: String(v1.CONTRACT_REV) },
+      json: briefing,
+    })
+  })
+
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: "Karl's Summit" })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Fragile Digs' })).toBeVisible()
+  await expect(page.getByText('Unverified briefing', { exact: true })).toBeVisible()
+  const warning = page.getByText('High Gravity', { exact: true })
+  await expect(warning).toHaveCount(2)
+  await warning.last().hover()
+  await expect(page.getByRole('tooltip')).toContainText('Use the provided Power Boots')
+})
+
+test('shows Easy Stage and Dive grades without hiding a low-pressure High Gravity Warning', async ({ page }) => {
+  const briefing = await season7Briefing()
+  // Synthetic, wire-valid calibration input; not an observed weekly pair.
+  const clean: v1.DeepDiveMission = {
+    primaryObjective: { kind: 'MiningExpedition', morkite: 200 },
+    secondaryObjective: { kind: 'EggHunt', eggs: 2 },
+    anomaly: null,
+    warning: null,
+  }
+  const normal: v1.DeepDive = {
+    ...briefing.dives.normal,
+    name: 'High Gravity Calibration',
+    missions: [{ ...clean, warning: 'HighGravity' }, { ...clean, warning: 'EliteThreat' }, clean],
+  }
+  await page.route('**/api/v1/briefing', async (route) => {
+    await route.fulfill({
+      headers: { [v1.BRIEFING_CONTRACT_HEADER]: String(v1.CONTRACT_REV) },
+      json: { ...briefing, dives: { ...briefing.dives, normal } },
+    })
+  })
+
+  await page.goto('/')
+  const slab = page.getByRole('article').filter({
+    has: page.getByRole('heading', { name: normal.name }),
+  })
+  const firstStage = slab.getByRole('listitem').first()
+  await expect(firstStage.getByText('High Gravity', { exact: true })).toBeVisible()
+  await expect(firstStage.getByText('Easy', { exact: true })).toBeVisible()
+  await expect(slab.locator('header').getByText('Easy', { exact: true })).toBeVisible()
 })
 
 test('updates a retired, controlled app only after the new shell is installed, then works offline', async ({
@@ -83,6 +136,19 @@ test('keeps the mobile switch pinned across restored scroll, font reflow and lay
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => progressError(page)).toBeLessThan(0.03)
 })
+
+async function season7Briefing(): Promise<v1.BriefingResponse> {
+  const fixture: unknown = JSON.parse(
+    await readFile(new URL('../../../../test/fixtures/generator/season7-3562671059.json', import.meta.url), 'utf8'),
+  )
+  if (typeof fixture !== 'object' || fixture === null) throw new Error('Invalid Season 7 fixture')
+  return v1.parseBriefingResponse({
+    ...fixture,
+    confidence: 'unverified',
+    release: new Date(Date.now() - 86_400_000).toISOString(),
+    expiration: new Date(Date.now() + 6 * 86_400_000).toISOString(),
+  })
+}
 
 function progress(page: Page) {
   return page
